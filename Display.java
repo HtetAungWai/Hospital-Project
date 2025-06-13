@@ -1,79 +1,114 @@
 import java.util.Scanner;
 
 public class Display {
-	
-	static Employee emp = new Employee();
+	static Doctor doc = new Doctor();
 	static Nurse nur = new Nurse(); //why?
 	static Patient pat = new Patient(); 
-	
 	public static String docName;
 	public static String NurseName;
 	
 	
+	static Scanner sc = new Scanner(System.in);
 	public static void welcome() {
-		System.out.println("\n************************************\nWelcome to the Vibraham Hospital.\nPress 1 if you are a patient.\nPress 2 if you are a doctor.\nPress 3 if you are a nurse.\nPress 4 if you want to exit.\n***********************************");
+        System.out.println("\n************************************");
+        System.out.println("Welcome to the Vibraham Hospital.");
+        System.out.println("Press 1 if you are a patient.");
+        System.out.println("Press 2 if you are a doctor.");
+        System.out.println("Press 3 if you are a nurse.");
+        System.out.println("Press 4 if you want to exit.");
+        System.out.println("************************************");
+    }
+	public static void role(int a) {
+		switch(a) {
+			case 1:
+				callPatient(sc);
+				break;
+			case 2:
+				callDoctor();
+				break;
+			case 3:
+				callNurse();
+				break;
+			case 4:
+				System.out.println("We hope to see you again.\nBye :).");
+				System.exit(0);
+				break;
+			default:
+				System.out.println("Wrong user input. Please try again.");
+				break;
+			
+		}
 	}
 
-	public static void role(int a) {
-	Scanner sc = new Scanner(System.in);
-	
-	if(a==1) {
-		System.out.println("\nWelcome Dear Patient.\nHow can we help you? \n1. Register\n2. Log in\n 3. Back");
-		int patchoice = sc.nextInt(); 
-		sc.nextLine();
-		switch (patchoice) {
-		    case 1: pat.registerPatient();
-		    		pat.loginPatient();
-		    	break;
-		    case 2: pat.loginPatient();
-		    	break;
-		    //need back option/loop
+
+
+static void callPatient(Scanner sc){
+	int choice;
+    do {
+        System.out.println("\nWelcome Dear Patient.");
+        System.out.println("1. Register\n2. Log in\n3. Back");
+        choice = sc.nextInt();
+        sc.nextLine();
+
+        switch (choice) {
+            case 1: {
+                Patient.registerPatient();
+                Patient.loginPatient();
+            	}
+            	break;
+            case 2 : Patient.loginPatient();
+            	break;
+            case 3: System.out.println("Go back to role selection");
+            	break;
+            default : System.out.println("Invalid input. Try again.");
+            break;
+        }
+    } while (choice != 3);
+}
+
+
+
+public static void callDoctor() {
+    System.out.println("\nDoctor Login");
+    System.out.print("Enter your employee number: ");
+    int empNo = sc.nextInt();
+    sc.nextLine();
+
+    String docName = EmpDocIdsearch(empNo);
+    if (docName != null) {
+        doc.docChoice();
+    }
+}
+
+static void callNurse(){
+	System.out.println("Welcome Dear Nurse:\nPlease enter your employee no.");
+	int nurseempno=sc.nextInt();
+
+/// to input method of nurse employee search:
+	EmpNurseIdsearch(nurseempno);
+	nur.NurseChoice();
+    }
+
+
+public static String EmpDocIdsearch(int a) {
+	boolean found=false;
+		for(int i=0;i<doc.DocEmpNo.length;i++) {
+			
+			if(doc.DocEmpNo[i]==a) {
+				System.out.println("Hello Dr. "+doc.DocNames[i]+".\nAccess Granted.");
+				found=true;
+				docName=doc.DocNames[i];
+				return(docName);
+			}
+		}
+
+		if(!found) {
+		System.out.println("\nEmployee number not found.");
+		role(2);
 		}
 		
-	}
-	else if(a==2) {
-		System.out.println("Welcome Dear Doctor.\nPlease enter your employee no.");
-		int empno=sc.nextInt();
-		EmpDocIdsearch(empno);
-		//emp.prescription(EmpIdsearch(empno));	
-		emp.docChoice();
-	}
-	else if(a==3) {
-		System.out.println("Welcome Dear Nurse:\nPlease enter your employee no.");
-		int nurseempno=sc.nextInt();
-	
-	/// to input method of nurse employee search:
-		EmpNurseIdsearch(nurseempno);
-		nur.NurseChoice();
-		}
-	else if(a==4) {
-		System.out.println("We hope to see you again.\nBye :).");
-		System.exit(0);
-	}
-	else {
-		System.out.println("Wrong user input. Please try again.");
-	}
-//sc.close();	
-}
-	public static String EmpDocIdsearch(int a) {
-		boolean found=false;
-			for(int i=0;i<emp.DocEmpNo.length;i++) {
-				
-				if(emp.DocEmpNo[i]==a) {
-					System.out.println("Hello Dr. "+emp.DocNames[i]+".\nAccess Granted.");
-					found=true;
-					docName=emp.DocNames[i];
-					return(docName);
-				}
-			}
-	
-			if(!found) {
-			System.out.println("\nEmployee number not found.");
-			role(2);
-			}
-			
-		return null;
-	}	
+	return null;
+}	
 
 public static String EmpNurseIdsearch(int a) {
 	boolean found=false;
@@ -94,7 +129,4 @@ public static String EmpNurseIdsearch(int a) {
 }
 
 
-
 }
-
-
