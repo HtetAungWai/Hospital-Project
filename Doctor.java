@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Employee {
+public class Doctor {
 	//Display dis=new Display();
 	String [] DocNames={"Kelvin","Lane","Steven"};
 	int[] DocEmpNo= {111,222,333};
