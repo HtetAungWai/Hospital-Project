@@ -16,21 +16,22 @@ public class Display {
 
 	public static void role(int a) {
 	Scanner sc = new Scanner(System.in);
-	
+	int patchoice;
 	if(a==1) {
-		System.out.println("\nWelcome Dear Patient.\nHow can we help you? \n1. Register\n2. Log in\n 3. Back");
-		int patchoice = sc.nextInt(); 
+		do{System.out.println("\nWelcome Dear Patient.\nHow can we help you? \n1. Register\n2. Log in\n3. Exit");
+		patchoice = sc.nextInt(); 
 		sc.nextLine();
 		switch (patchoice) {
 		    case 1: pat.registerPatient();
 		    		pat.loginPatient();
 		    	break;
 		    case 2: pat.loginPatient();
-		    	break;
+		    	break;}}
+		    while(patchoice!=3); {
+		    	System.out.println("Exiting.....");
+		    	System.exit(0);}
 		    //need back option/loop
 		}
-		
-	}
 	else if(a==2) {
 		System.out.println("Welcome Dear Doctor.\nPlease enter your employee no.");
 		int empno=sc.nextInt();
@@ -96,5 +97,4 @@ public static String EmpNurseIdsearch(int a) {
 
 
 }
-
 
