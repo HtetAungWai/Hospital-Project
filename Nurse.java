@@ -22,18 +22,45 @@ public static void NurseChoice() {
 
         switch (NurseNo) {
             case 1:
-                PatHistory();
+            	System.out.println("Please enter the patient Name : ");
+        		String name=sc.next();
+        		Patient.viewSelf(name);
+        		Appointment.viewAppointmentsByPatient(name);
+        		;
                 break;
             case 2:
-                // prescription(dis.docName);
+            	System.out.println("Please enter the patient Name : ");
+        		String name1=sc.next();
+        		Patient.prescriptionView(name1);
+            	// prescription(dis.docName);
                 break;
             case 3:
-                roomAvaialbe();
+            	System.out.println("Please enter the room no you want to use : ");
+            	int roomNo1=sc.nextInt();
+            	
+            	if( Room.roomAvailabe[roomNo1-1]==true) {
+            		System.out.println("You can use the room no "+roomNo1+".\nThe room is now booked.");	
+            	Room rm=new Room(roomNo1, false);
+            	}
+            	else if(Room.roomAvailabe[roomNo1-1]==false) {
+            		System.out.println("Sorry the room is not available at the moment.");
+            	}
+            	//roomAvaialbe();
                 break;
             case 4:
-                Room.roomupdate();
+               
+            	Scanner sc1=new Scanner(System.in);
+            	System.out.println("Please enter the room no you want to change : .\nWe have the room No 1 to 7.");
+            	int roomNo=sc1.nextInt();
+            	Room room=new Room(roomNo);
+            	System.out.println("Please enter the Doctor name that will be sitting in that room.");
+            	String docName=sc1.next();
+            	Room room01=new Room(roomNo,docName);
+            
+            	//Room.roomupdate();
                 break;
             case 5:
+            
                 Room.displayroom();
                 break;
             case 9:
@@ -54,12 +81,12 @@ public static void prescription(String a) {
 	//sc.close();
 }
 
-public static void PatHistory() {
+/*public static void PatHistory() {
 	Scanner sc=new Scanner(System.in);
 	System.out.println("Please enter the ID of the patient you want history : ");
 	int PatID=sc.nextInt();//to match with patient class and display the output.
 	//sc.close();
-}
+}*/
 public static void roomAvaialbe() {
 	Scanner sc=new Scanner(System.in);
 	System.out.println("Please enter the room no you want to use : ");
@@ -75,6 +102,11 @@ public static void roomAvaialbe() {
 }
 
 }
+
+
+
+
+
 
 
 
